@@ -13,6 +13,7 @@ export class UsersService {
   }
 
   findOne(id: number) {
+    // userRepository.findOne({ where: { email }, select: ['id', 'email', 'password'] })
     return `This action returns a #${id} user`;
   }
 
