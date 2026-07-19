@@ -9,9 +9,7 @@ import {
     UpdateDateColumn,
     DeleteDateColumn,
 } from 'typeorm';
-import * as bcrypt from 'bcrypt';
-
-import { IsString } from 'class-validator';
+import bcrypt from 'bcrypt';
 
 @Entity({ name: 'users' })
 export class User {
@@ -19,15 +17,12 @@ export class User {
     id: string;
 
     @Column({ unique: true, nullable: false })
-    @IsString()
     name: string;
 
     @Column({ select: false, nullable: false, type: 'varchar', length: 60 })
-    @IsString()
     password: string;
 
     @Column({ unique: true, nullable: false })
-    @IsString()
     email: string;
 
     @DeleteDateColumn({ type: 'timestamp', nullable: true })
@@ -44,7 +39,7 @@ export class User {
     })
     updatedAt: Date;
 
-    private originalPassword: string;
+    private originalPassword: string | undefined;
 
     @AfterLoad()
     retrieveOriginalPassword(): void {
@@ -56,7 +51,10 @@ export class User {
     async updatePassword(): Promise<void> {
         if (this.password !== this.originalPassword) {
             const saltRounds = 10;
-            const hashedPassword: string = await bcrypt.hash(this.password, saltRounds);
+            const hashedPassword: string = await bcrypt.hash(
+                this.password,
+                saltRounds,
+            );
             if (typeof hashedPassword !== 'string') {
                 throw new Error('bcrypt.hash returned non-string');
             }

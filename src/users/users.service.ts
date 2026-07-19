@@ -1,27 +1,49 @@
 import { Injectable } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
+import { User } from './entities/user.entity';
+import { Repository } from 'typeorm';
 
 @Injectable()
 export class UsersService {
-  create(createUserDto: CreateUserDto) {
-    return 'This action adds a new user';
-  }
+    constructor(
+        @InjectRepository(User)
+        private readonly userRepository: Repository<User>,
+    ) {}
+    create(createUserDto: CreateUserDto) {
+        const user = this.userRepository.create(createUserDto);
+        return user;
+    }
 
-  findAll() {
-    return `This action returns all users`;
-  }
+    findAll() {
+        return `This action returns all users`;
+    }
 
-  findOne(id: number) {
-    // userRepository.findOne({ where: { email }, select: ['id', 'email', 'password'] })
-    return `This action returns a #${id} user`;
-  }
+    async findOne(id: string): Promise<User | null> {
+        const user = await this.userRepository.findOne({
+            where: { id },
+            select: { id: true, email: true, name: true },
+        });
+        if (!user) {
+            throw new Error(`User with ID ${id} not found`);
+        }
+        return user;
+    }
 
-  update(id: number, updateUserDto: UpdateUserDto) {
-    return `This action updates a #${id} user`;
-  }
+    async update(id: string, updateUserDto: UpdateUserDto) {
+        const userId = await this.userRepository.findOne({
+            where: { id },
+            select: { id: true, email: true, password: true, name: true },
+        });
+        if (!userId) {
+            throw new Error(`User with ID ${userId} not found`);
+        }
+        const user = this.userRepository.save(updateUserDto);
+        return user;
+    }
 
-  remove(id: number) {
-    return `This action removes a #${id} user`;
-  }
+    remove(id: string) {
+        return `This action removes a #${id} user`;
+    }
 }
