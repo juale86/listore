@@ -22,7 +22,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
                 port: Number(configService.get('DB_PORT')),
                 username: configService.get('DB_USERNAME'),
                 password: configService.get('DB_PASSWORD'),
-                database: 'Listore',
+                database: configService.get('DB_NAME'),
                 entities: [User],
                 synchronize:
                     configService.get('DEVELOPMENT') === 'true' ? true : false,
