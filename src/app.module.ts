@@ -24,8 +24,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
                 password: configService.get('DB_PASSWORD'),
                 database: configService.get('DB_NAME'),
                 entities: [User],
-                synchronize:
-                    configService.get('DEVELOPMENT') === 'true' ? true : false,
+                synchronize: configService.get('DEVELOPMENT') === 'true',
             }),
         }),
     ],

@@ -16,8 +16,11 @@ export class UsersService {
         return user;
     }
 
-    findAll() {
-        return `This action returns all users`;
+    async findAll() {
+        const users = await this.userRepository.find({
+            select: { id: true, email: true, name: true },
+        });
+        return users;
     }
 
     async findOne(id: string): Promise<User | null> {
@@ -43,7 +46,14 @@ export class UsersService {
         return user;
     }
 
-    remove(id: string) {
-        return `This action removes a #${id} user`;
+    async remove(id: string) {
+        const user = await this.userRepository.findOne({
+            where: { id },
+        });
+        if (!user) {
+            throw new Error(`User with ID ${id} not found`);
+        }
+        const userDeleted = await this.userRepository.softDelete(id);
+        return userDeleted;
     }
 }
