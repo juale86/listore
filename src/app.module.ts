@@ -4,11 +4,14 @@ import { AppService } from './app.service';
 import { UsersModule } from './users/users.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { User } from './users/entities/user.entity';
+import { Group } from './groups/entities/group.entity';
 import { ConfigModule, ConfigService } from '@nestjs/config';
+import { GroupsModule } from './groups/groups.module';
 
 @Module({
     imports: [
         UsersModule,
+        GroupsModule,
         ConfigModule.forRoot({
             envFilePath: ['.env', '.env.development.local'],
             isGlobal: true,
@@ -23,7 +26,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
                 username: configService.get('DB_USERNAME'),
                 password: configService.get('DB_PASSWORD'),
                 database: configService.get('DB_NAME'),
-                entities: [User],
+                entities: [User, Group],
                 synchronize: configService.get('DEVELOPMENT') === 'true',
             }),
         }),

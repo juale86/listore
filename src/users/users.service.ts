@@ -13,7 +13,8 @@ export class UsersService {
     ) {}
     create(createUserDto: CreateUserDto) {
         const user = this.userRepository.create(createUserDto);
-        return user;
+        const newUser = this.userRepository.save(user);
+        return newUser;
     }
 
     async findAll() {
