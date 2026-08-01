@@ -6,6 +6,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { User } from './users/entities/user.entity';
 import { Group } from './groups/entities/group.entity';
 import { ConfigModule, ConfigService } from '@nestjs/config';
+import { BuyingListModule } from './buying-list/buying-list.module';
 import { GroupsModule } from './groups/groups.module';
 
 @Module({
@@ -30,6 +31,7 @@ import { GroupsModule } from './groups/groups.module';
                 synchronize: configService.get('DEVELOPMENT') === 'true',
             }),
         }),
+        BuyingListModule,
     ],
     controllers: [AppController],
     providers: [AppService],
