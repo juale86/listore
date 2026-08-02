@@ -8,8 +8,11 @@ import {
     CreateDateColumn,
     UpdateDateColumn,
     DeleteDateColumn,
+    ManyToMany,
+    JoinTable,
 } from 'typeorm';
 import bcrypt from 'bcrypt';
+import { Group } from '../../groups/entities/group.entity';
 
 @Entity({ name: 'users' })
 export class User {
@@ -24,6 +27,10 @@ export class User {
 
     @Column({ unique: true, nullable: false })
     email: string;
+
+    @ManyToMany(() => Group, (group) => group.users)
+    @JoinTable()
+    groups: Group[];
 
     @DeleteDateColumn({ type: 'timestamp', nullable: true })
     deletedUserAt: Date;
@@ -61,4 +68,5 @@ export class User {
             this.password = hashedPassword;
         }
     }
+    // profilePictureURL: string;
 }

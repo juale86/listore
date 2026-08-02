@@ -5,14 +5,17 @@ import { UsersModule } from './users/users.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { User } from './users/entities/user.entity';
 import { Group } from './groups/entities/group.entity';
+import { BuyingList } from './buying-list/entities/buying-list.entity';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { BuyingListModule } from './buying-list/buying-list.module';
 import { GroupsModule } from './groups/groups.module';
+import { ItemModule } from './item/item.module';
 
 @Module({
     imports: [
         UsersModule,
         GroupsModule,
+        BuyingListModule,
         ConfigModule.forRoot({
             envFilePath: ['.env', '.env.development.local'],
             isGlobal: true,
@@ -27,11 +30,11 @@ import { GroupsModule } from './groups/groups.module';
                 username: configService.get('DB_USERNAME'),
                 password: configService.get('DB_PASSWORD'),
                 database: configService.get('DB_NAME'),
-                entities: [User, Group],
+                entities: [User, Group, BuyingList],
                 synchronize: configService.get('DEVELOPMENT') === 'true',
             }),
         }),
-        BuyingListModule,
+        ItemModule,
     ],
     controllers: [AppController],
     providers: [AppService],
